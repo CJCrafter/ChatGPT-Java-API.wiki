@@ -1,4 +1,6 @@
 ## Contents
+This wiki page contains API examples using **Java**.
+
 * [Getting Started](#Getting-Started)
 * [Chat Completion](#Chat-Completion)
 
