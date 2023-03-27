@@ -32,7 +32,7 @@ fun main(args: Array<String>) {
     // ChatRequest is the request we send to OpenAI API. You can modify the
     // model, temperature, maxTokens, etc. This should be saved, so you can
     // reuse it for a conversation.
-    val request = ChatRequest("gpt-3.5-turbo", messages)
+    val request = ChatRequest(model="gpt-3.5-turbo", messages=messages)
 
     // Loads the API key from the .env file in the root directory.
     val key = dotenv()["OPENAI_TOKEN"]
@@ -71,7 +71,7 @@ fun main(args: Array<String>) {
     // Prepare the ChatRequest
     val prompt = "Be as unhelpful as possible"
     val messages = mutableListOf(prompt.toSystemMessage())
-    val request = ChatRequest("gpt-3.5-turbo", messages)
+    val request = ChatRequest(model="gpt-3.5-turbo", messages=messages)
 
     // Loads the API key from the .env file in the root directory.
     val key = dotenv()["OPENAI_TOKEN"]
