@@ -3,6 +3,7 @@ This wiki page contains API examples using **Java**.
 
 * [Getting Started](#Getting-Started)
 * [Chat Completion](#Chat-Completion)
+* [Streaming Chat Completion](#Streaming-Chat-Completion)
 
 ## Getting Started
 1. Use [dotenv-kotlin](https://github.com/cdimascio/dotenv-kotlin#install) to keep your OpenAI keys secret. 
@@ -57,5 +58,38 @@ API to respond to messages in the console.
             // confused that there was no response.
             messages.add(response.get(0).getMessage());
         }
+    }
+```
+
+## Streaming Chat Completion
+Do you know how in ChatGPT, the tokens are printed to you **AS** they are generated instead of all at once? That is what this option is for.
+Here is a simple example:
+```java
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        // Prepare the ChatRequest
+        ChatMessage prompt = ChatMessage.toSystemMessage("Be as unhelpful as possible");
+        List<ChatMessage> messages = new ArrayList<>(List.of(prompt));
+        ChatRequest request = new ChatRequest("gpt-3.5-turbo", messages);
+
+        // Load TOKEN from .env file
+        String key = Dotenv.load().get("OPENAI_TOKEN");
+        OpenAI openai = new OpenAI(key);
+
+        // Ask the user for input
+        System.out.println("Enter text below:\n\n");
+        String input = scan.nextLine();
+
+        // Stream the response. Print out each 'delta' (new tokens)
+        messages.add(new ChatMessage(ChatUser.USER, input));
+        openai.streamChatCompletion(request, message -> {
+            System.out.print(message.get(0).getDelta());
+
+            // Once the message is complete, we should save the message to our
+            // conversation (In case you want to generate more responses).
+            if (message.get(0).getFinishReason() != null)
+                messages.add(message.get(0).getMessage());
+        });
     }
 ```
