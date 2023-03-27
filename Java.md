@@ -32,7 +32,9 @@ API to respond to messages in the console.
         // ChatRequest is the request we send to OpenAI API. You can modify the
         // model, temperature, maxTokens, etc. This should be saved, so you can
         // reuse it for a conversation.
-        ChatRequest request = new ChatRequest("gpt-3.5-turbo", messages);
+        ChatRequest request = ChatRequest.builder()
+                .model("gpt-3.5-turbo")
+                .messages(messages).build();
 
         // Loads the API key from the .env file in the root directory.
         String key = Dotenv.load().get("OPENAI_TOKEN");
@@ -71,7 +73,9 @@ Here is a simple example:
         // Prepare the ChatRequest
         ChatMessage prompt = ChatMessage.toSystemMessage("Be as unhelpful as possible");
         List<ChatMessage> messages = new ArrayList<>(List.of(prompt));
-        ChatRequest request = new ChatRequest("gpt-3.5-turbo", messages);
+        ChatRequest request = ChatRequest.builder()
+                .model("gpt-3.5-turbo")
+                .messages(messages).build();
 
         // Load TOKEN from .env file
         String key = Dotenv.load().get("OPENAI_TOKEN");
