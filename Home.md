@@ -22,3 +22,7 @@ for more information.
 OkHttpClient client = OkHttpClient.Builder().proxy(/* missing */).build();
 OpenAI openai = new OpenAI(token, null, client);
 ```
+
+## Azure
+Prefer to use an Azure endpoint? Use the [`AzureOpenAI` class](https://github.com/CJCrafter/ChatGPT-Java-API/blob/master/src/main/kotlin/com/cjcrafter/openai/AzureOpenAI.kt)!  
+`AzureOpenAI extends OpenAI`, which means you can easily replace your `OpenAI` instance with `AzureOpenAI`
